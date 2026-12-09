@@ -5,29 +5,53 @@ package quicksort
 // окончательный индекс. Все значения слева должны быть меньше pivot, справа —
 // больше или равны ему.
 func Partition(values []int, left, right int) int {
-	// TODO: задача 06.1; контракт и подсказка — в docs/.
-	return -1
+	pivot := values[right]
+	i := left
+
+	for j := left; j < right; j++ {
+		if values[j] < pivot {
+			values[i], values[j] = values[j], values[i]
+			i++
+		}
+	}
+
+	values[i], values[right] = values[right], values[i]
+	return i
 }
 
 // QuickSort сортирует values по возрастанию на месте.
 func QuickSort(values []int) {
-	// TODO: задача 06.2; контракт и подсказка — в docs/.
+	if len(values) <= 1 {
+		return
+	}
+
+	pivot := Partition(values, 0, len(values)-1)
+
+	QuickSort(values[:pivot])
+	QuickSort(values[pivot+1:])
 }
 
 // QuickSortDescending сортирует values по убыванию на месте.
 func QuickSortDescending(values []int) {
-	// TODO: задача 06.3; контракт и подсказка — в docs/.
+	QuickSort(values)
+
+	for i, j := 0, len(values)-1; i < j; i, j = i+1, j-1 {
+		values[i], values[j] = values[j], values[i]
+	}
 }
 
 // QuickSortCopy возвращает отсортированную копию и не меняет входной срез.
 func QuickSortCopy(values []int) []int {
-	// TODO: задача 06.4; контракт и подсказка — в docs/.
-	return nil
+	result := make([]int, len(values))
+	copy(result, values)
+
+	QuickSort(result)
+	return result
 }
 
 // SortArray возвращает values, отсортированный без библиотечной сортировки.
 // Адаптация LeetCode 912: https://leetcode.com/problems/sort-an-array/
 func SortArray(values []int) []int {
-	// TODO: задача 06.5; контракт и подсказка — в docs/.
+	QuickSort(values)
 	return values
 }
